@@ -40,11 +40,16 @@ if status --is-interactive && type -q nix
 		test ! -f (pwd)/flake.nix; or return       # skip if project has its own flake
 		status is-command-substitution; and return
 
-		set -l rust_shell ~/.config/rust-shell
-		env __AUTO_NIX_LAST_ROOT="$rust_shell" nix develop "$rust_shell" -c fish
+		set -l rust_shell $HOME/.config/rust-shell
+		env __AUTO_NIX_LAST_ROOT="$rust_shell" nix develop path:"$rust_shell" -c fish
 	end
 
 	# NOTE: in case the shell starts on it
+	# Already inside a nix shell (an Explorer pane, a terminal opened from a
+	# devshell): count it as this directory's instead of loading it again.
+	if set -q IN_NIX_SHELL; and not set -q __AUTO_NIX_LAST_ROOT
+		set -gx __AUTO_NIX_LAST_ROOT (__find_flake_root; or echo $HOME/.config/rust-shell)
+	end
 	__auto_nix_develop
 	__auto_rust_shell
 end
