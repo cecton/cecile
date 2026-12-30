@@ -1,13 +1,14 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Mirror of https://codeberg.org/viperML/nix-maid
     nix-maid.url = "git+https://code.overheid.nl/DAWO/mirror-nix-maid";
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    vkframegen.url = "git+file:///home/cecile/repos/vkframegen";
-    yfood.url = "git+file:///home/cecile/repos/yfood";
+    vkframegen.url = "github:cecton/vkframegen";
+    yfood.url = "github:cecton/yfood";
   };
   outputs = {self, nixpkgs, nix-maid, llm-agents, vkframegen, yfood}: let
     system = "x86_64-linux";
@@ -28,6 +29,7 @@
         pkgs.bat
         pkgs.cargo-temp
         pkgs.cargo-watch
+        pkgs.dmenu
         pkgs.dust
         pkgs.eza
         pkgs.github-cli
@@ -44,19 +46,13 @@
         pkgs.tmux
         pkgs.vbindiff
         pkgs.vorbis-tools
+        pkgs.xmodmap
         pkgs.xsel
         pkgs.yt-dlp
       ];
-      file.home.".config/environment.d/20-nix-profile.conf".text = ''
+      file.home.".config/environment.d/05-nix-profile.conf".text = ''
         PATH="$HOME/.nix-profile/bin:''${PATH}"
       '';
-      #file.home.".gitconfig".text = ''
-      #  [user]
-      #    name=Maid
-      #'';
-      imports = [
-        #./my-submodule.nix
-      ];
     };
   };
 }

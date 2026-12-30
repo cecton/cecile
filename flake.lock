@@ -290,15 +290,15 @@
       "locked": {
         "lastModified": 1798636384,
         "narHash": "sha256-sHduyFuBiycgglVE5pcKJMEMKDelgOfNx0HzpDYjh5g=",
-        "ref": "refs/heads/main",
+        "owner": "cecton",
+        "repo": "vkframegen",
         "rev": "0e3ceda58254e99981f1ce72eb3c73f84b8ea44f",
-        "revCount": 144,
-        "type": "git",
-        "url": "file:///home/cecile/repos/vkframegen"
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "file:///home/cecile/repos/vkframegen"
+        "owner": "cecton",
+        "repo": "vkframegen",
+        "type": "github"
       }
     },
     "yfood": {
@@ -310,15 +310,15 @@
       "locked": {
         "lastModified": 1797266783,
         "narHash": "sha256-ADsv3Mszd2SvjKqHMs3WMcxWrkXFZWAv3BeYSwJv/xs=",
-        "ref": "refs/heads/main",
+        "owner": "cecton",
+        "repo": "yfood",
         "rev": "85f13d880a12859dc111c4c54189328ec4e2528f",
-        "revCount": 15,
-        "type": "git",
-        "url": "file:///home/cecile/repos/yfood"
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "file:///home/cecile/repos/yfood"
+        "owner": "cecton",
+        "repo": "yfood",
+        "type": "github"
       }
     }
   },

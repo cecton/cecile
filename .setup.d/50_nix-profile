@@ -1,0 +1,7 @@
+#!/bin/bash
+
+command -v nix > /dev/null || exit 0
+test -x ~/.nix-profile/bin/activate && exit 0
+
+set -x -e
+exec nix profile install github:cecton/cecile
