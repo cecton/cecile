@@ -1,0 +1,12 @@
+[Unit]
+Description=Activate nix-maid configuration
+After=default.target
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/bin/test -x %h/.local/state/nix/profiles/profile/bin/activate
+ExecStart=%h/.local/state/nix/profiles/profile/bin/activate
+TimeoutStartSec=30s
+
+[Install]
+WantedBy=default.target
