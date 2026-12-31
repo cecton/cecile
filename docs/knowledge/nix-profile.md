@@ -8,12 +8,18 @@ The repository is the home directory itself: dotfiles are the tracked files, and
 
 ## Packages
 
-`flake.nix` exposes `packages.x86_64-linux.default`, a `pkgs.buildEnv` named `cecile` whose `paths` list every tool. `nix profile install` picks `default`, so the whole list is a single profile entry called `cecile`. Versions are pinned by `flake.lock`.
+`flake.nix` exposes `packages.x86_64-linux.default`, a `pkgs.buildEnv` named `cecile` whose `paths` list every tool. `nix profile install` picks `default`, so the whole list is a single profile entry. Versions are pinned by `flake.lock`.
 
-- Install: `nix profile install --priority 6 ~` from a local checkout, or `nix profile install --priority 6 github:cecton/cecile`. The source chosen here is where later upgrades come from.
+- Install: `nix profile install --priority 6 ~`, which is what the setup script runs. Later upgrades then follow the local checkout, including uncommitted edits to tracked files.
 - After editing the list: `nix profile upgrade cecile`.
 - Newer versions: `nix flake update` in `~`, then `nix profile upgrade cecile`, and commit `flake.lock`.
-- On a machine installed from GitHub, once the lock is pushed: `nix profile upgrade --refresh cecile`.
+- Changes from another machine: `git pull` in `~`, then `nix profile upgrade cecile`.
+
+An entry installed from a path is named after the directory, so `cecile` in these commands is really the name of the home directory: `/home/alice` gives `alice`. The store path always ends in `-cecile`, the `buildEnv` name, which is why the setup script looks for that.
+
+## No secrets in tracked files
+
+Installing or upgrading from `~` copies every tracked file, with its uncommitted edits, to `/nix/store`, which every user of the machine can read. Untracked files are not copied. A tracked file must therefore never hold a secret, even uncommitted.
 
 ## Priority
 
@@ -29,7 +35,7 @@ Upgrades keep the priority. Installing again with another one adds a second entr
 
 1. Clone the repository as the home directory. This brings the dotfiles, the `PATH` line and any tracked systemd user unit.
 2. `.bashrc` runs `~/.setup` in interactive login shells, which runs the executable scripts of `.setup.d`. `00_nix` installs Nix.
-3. The `PATH` that `00_nix` gets does not reach the later scripts of the same run, so `50_nix-profile` installs the flake from GitHub at the next login shell. It exits when the profile manifest already has a `cecile` entry.
+3. The `PATH` that `00_nix` gets does not reach the later scripts of the same run, so `50_nix-profile` installs the flake from `~` at the next login shell. It exits when the profile manifest already has a store path ending in `-cecile`.
 4. Log out completely and back in.
 
 Packages from the system package manager are not covered. `.gitignore` is `*`, so a new file needs `git add -f`; that includes the link `systemctl --user enable` creates, if the unit has to be enabled on every machine.

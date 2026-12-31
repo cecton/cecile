@@ -1,8 +1,9 @@
 #!/bin/bash
 
 command -v nix > /dev/null || exit 0
-grep -qs '"cecile"' ~/.nix-profile/manifest.json && exit 0
+# The entry is named after the home directory, but its store path always ends in -cecile
+grep -qs -- '-cecile"' ~/.nix-profile/manifest.json && exit 0
 
 set -x -e
 # Let packages installed directly on a machine win (default priority: 5, lower wins)
-exec nix profile install --priority 6 github:cecton/cecile
+exec nix profile install --priority 6 ~
