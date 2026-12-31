@@ -14,6 +14,7 @@ The repository is the home directory itself: dotfiles are the tracked files, and
 - After editing the list: `nix profile upgrade cecile`.
 - Newer versions: `nix flake update` in `~`, then `nix profile upgrade cecile`, and commit `flake.lock`.
 - Changes from another machine: `git pull` in `~`, then `nix profile upgrade cecile`.
+- On a machine that installed from `github:cecton/cecile`, upgrades follow the pushed `main` instead of `~`: `nix profile upgrade --refresh cecile`. Without `--refresh`, Nix may reuse its cached copy of the branch. The setup script leaves such an entry alone.
 
 An entry installed from a path is named after the directory, so `cecile` in these commands is really the name of the home directory: `/home/alice` gives `alice`. The store path always ends in `-cecile`, the `buildEnv` name, which is why the setup script looks for that.
 
