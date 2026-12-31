@@ -27,7 +27,6 @@
         pkgs.bat
         pkgs.cargo-temp
         pkgs.cargo-watch
-        pkgs.dmenu
         pkgs.dust
         pkgs.eza
         pkgs.github-cli
@@ -43,8 +42,6 @@
         pkgs.tig
         pkgs.tmux
         pkgs.vbindiff
-        pkgs.vorbis-tools
-        pkgs.xmodmap
         pkgs.xsel
         pkgs.yt-dlp
       ];
