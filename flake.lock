@@ -109,21 +109,6 @@
         "type": "github"
       }
     },
-    "nix-maid": {
-      "locked": {
-        "lastModified": 1796816622,
-        "narHash": "sha256-/JG2KEp03T1QyFHIckCriMYpI5jCJL7XMqWj+jAzdNg=",
-        "ref": "refs/heads/master",
-        "rev": "c2fe209b8bee07195fd0fc5e4379aba0b4b0a055",
-        "revCount": 141,
-        "type": "git",
-        "url": "https://code.overheid.nl/DAWO/mirror-nix-maid"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://code.overheid.nl/DAWO/mirror-nix-maid"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1798585937,
@@ -191,7 +176,6 @@
     "root": {
       "inputs": {
         "llm-agents": "llm-agents",
-        "nix-maid": "nix-maid",
         "nixpkgs": "nixpkgs",
         "vkframegen": "vkframegen",
         "yfood": "yfood"
