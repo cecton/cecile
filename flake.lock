@@ -96,11 +96,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798603979,
-        "narHash": "sha256-uYNxu3HWOX0GzMJNvDzgvmCrnIJzj2/y29p1T5or6q0=",
+        "lastModified": 1798711159,
+        "narHash": "sha256-mhHMkjFY5zemqBQaomMkEaT4Gg1xAOop4/ZLpFvKas0=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "d4e4fd67b8c300be9b78c478fc98297132bc0f2f",
+        "rev": "8d72f8317b87ba0ff335197333dd39fd0b31ab38",
         "type": "github"
       },
       "original": {
@@ -272,11 +272,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798636384,
-        "narHash": "sha256-sHduyFuBiycgglVE5pcKJMEMKDelgOfNx0HzpDYjh5g=",
+        "lastModified": 1798660248,
+        "narHash": "sha256-RP3pOaHpHBFXCOIyP8h2KfMzETldITPjlZ2yIg5Ou4U=",
         "owner": "cecton",
         "repo": "vkframegen",
-        "rev": "0e3ceda58254e99981f1ce72eb3c73f84b8ea44f",
+        "rev": "66a38b9abd78674da229acadb4022aca43f79885",
         "type": "github"
       },
       "original": {
