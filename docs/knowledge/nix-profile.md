@@ -10,10 +10,16 @@ The repository is the home directory itself: dotfiles are the tracked files, and
 
 `flake.nix` exposes `packages.x86_64-linux.default`, a `pkgs.buildEnv` named `cecile` whose `paths` list every tool. `nix profile install` picks `default`, so the whole list is a single profile entry called `cecile`. Versions are pinned by `flake.lock`.
 
-- Install: `nix profile install ~` from a local checkout, or `nix profile install github:cecton/cecile`. The source chosen here is where later upgrades come from.
+- Install: `nix profile install --priority 6 ~` from a local checkout, or `nix profile install --priority 6 github:cecton/cecile`. The source chosen here is where later upgrades come from.
 - After editing the list: `nix profile upgrade cecile`.
 - Newer versions: `nix flake update` in `~`, then `nix profile upgrade cecile`, and commit `flake.lock`.
 - On a machine installed from GitHub, once the lock is pushed: `nix profile upgrade --refresh cecile`.
+
+## Priority
+
+The flake is installed at priority 6 so that a package installed directly on one machine, which gets the default 5, overrides it: the lower number wins. `nix profile install nixpkgs#bat` therefore needs no flag, and `nix profile remove bat` brings the flake's version back. At equal priorities, Nix refuses the second package that provides the same file. A direct package is not in `flake.lock` and is upgraded by its own name.
+
+Upgrades keep the priority. Installing again with another one adds a second entry, so changing it means `nix profile remove cecile` first, then installing again.
 
 ## PATH
 

@@ -4,4 +4,5 @@ command -v nix > /dev/null || exit 0
 grep -qs '"cecile"' ~/.nix-profile/manifest.json && exit 0
 
 set -x -e
-exec nix profile install github:cecton/cecile
+# Let packages installed directly on a machine win (default priority: 5, lower wins)
+exec nix profile install --priority 6 github:cecton/cecile
