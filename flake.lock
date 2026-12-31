@@ -29,6 +29,26 @@
         "type": "github"
       }
     },
+    "cargo-firstpage": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798744625,
+        "narHash": "sha256-21wkkD9c0UGlR+tKJW1pDs2X+ojvvyT5OaGuD5kwedY=",
+        "owner": "cecton",
+        "repo": "cargo-firstpage",
+        "rev": "c6f6a8f0c481d29bb3f41a06f1dcffe9451d9ada",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cecton",
+        "repo": "cargo-firstpage",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -175,6 +195,7 @@
     },
     "root": {
       "inputs": {
+        "cargo-firstpage": "cargo-firstpage",
         "llm-agents": "llm-agents",
         "nixpkgs": "nixpkgs",
         "vkframegen": "vkframegen",
