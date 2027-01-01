@@ -4,7 +4,7 @@
 
 [ -z "$PLATFORM" -a -f ~/.exports ] && . ~/.exports
 
-[ -z "${0##-*}" -a -x ~/.setup ] && ~/.setup
+[ -z "${0##-*}" -a -x ~/.nix-setup ] && ~/.nix-setup
 
 PS1='[\u@\h \W]\$ '
 

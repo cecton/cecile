@@ -1,0 +1,28 @@
+#!/bin/bash
+# Install Nix, then the tools of flake.nix. Run by .bashrc in login shells.
+
+lock=/tmp/nix-setup-$USER.pid
+if [ -f ${lock} ]
+then
+	exit 1
+else
+	echo $$ >${lock}
+	trap "rm -f ${lock}" EXIT
+fi
+
+if ! command -v nix > /dev/null
+then
+	[ -z "$NIX_PROFILES" ] && [ -w /nix ] || exit 0
+	set -x -e
+	curl -sSf -L https://install.lix.systems/lix | sh -s -- install
+	# The installer cannot change the PATH of this shell
+	. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+	nix profile install nixpkgs#legacyPackages.x86_64-linux.lix --priority 4
+fi
+
+# The entry is named after the home directory, but its store path always ends in -cecile
+grep -qs -- '-cecile"' ~/.nix-profile/manifest.json && exit 0
+
+set -x
+# Let packages installed directly on a machine win (default priority: 5, lower wins)
+nix profile install --priority 6 ~
